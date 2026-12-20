@@ -24,10 +24,19 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # GITHUB_TOKEN cannot create a Pages site, so enabling Pages has to be
+      # done once by a repo admin in Settings -> Pages -> Source: GitHub Actions.
+      - name: Check that GitHub Pages is enabled
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh api "repos/${GITHUB_REPOSITORY}/pages" >/dev/null 2>&1; then
+            echo "::error title=Enable GitHub Pages first::Open Settings -> Pages, set Source to 'GitHub Actions', then re-run this workflow."
+            exit 1
+          fi
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
 
       - name: Upload site
         uses: actions/upload-pages-artifact@v3

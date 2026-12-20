@@ -40,12 +40,20 @@ Any static server works (`npx serve`, `php -S`, VS Code Live Server, etc.). Open
 
 ## Deploying to GitHub Pages
 
-A workflow is included at [`.github/workflows/pages.yml`](.github/workflows/pages.yml):
+A workflow is included at [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
 
-1. Push this repository to GitHub on the `main` branch.
-2. In **Settings → Pages**, set **Source** to **GitHub Actions** (the workflow also asks GitHub to enable Pages automatically when it runs).
-3. Every push to `main` runs the workflow and publishes the site at `https://<user>.github.io/asmr-sim/`.
-4. You can also trigger a deploy manually from the **Actions** tab → **Deploy to GitHub Pages** → **Run workflow**.
+**One-time setup (repo admin):**
+
+1. Open **Settings → Pages** at <https://github.com/techotron/asmr-sim/settings/pages>.
+2. Under **Build and deployment → Source**, choose **GitHub Actions**.
+
+GitHub does not let the workflow's default `GITHUB_TOKEN` create the Pages site, so this single click cannot be automated — until it is done, the workflow stops with an "Enable GitHub Pages first" message.
+
+**After that:**
+
+- Re-run the workflow from the **Actions** tab → **Deploy to GitHub Pages** → **Run workflow** (or just push to `main`).
+- The site is published at <https://techotron.github.io/asmr-sim/>.
+- Every later push to `main` redeploys automatically.
 
 The workflow uploads the repository root as the Pages artifact. All asset URLs are relative, so the site works at the `/asmr-sim/` project path without any configuration. `.nojekyll` is included so GitHub Pages serves every file as-is.
 
