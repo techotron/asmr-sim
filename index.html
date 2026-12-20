@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-mode="iron">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Lodestone — A Tactile ASMR Playground</title>
+    <meta
+      name="description"
+      content="Lodestone is a tactile ASMR toy bench: brush and magnetise iron filings, then smear, carve and swirl glossy goo. Switch tools, colours, textures, electromagnets and themes."
+    />
+    <meta name="theme-color" content="#f2efe7" />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Lodestone — A Tactile ASMR Playground" />
+    <meta
+      property="og:description"
+      content="Brush and magnetise iron filings, then smear, carve and swirl glossy goo. A dark/light ASMR toy bench with tools, colours and switchable electromagnets."
+    />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <script>
+      // Apply the saved appearance before first paint to avoid a flash.
+      (function () {
+        try {
+          var s = JSON.parse(localStorage.getItem('lodestone:v1') || '{}') || {};
+          var q = new URLSearchParams(window.location.search);
+          var qt = q.get('theme');
+          var qm = q.get('mode');
+          var t = qt === 'dark' || qt === 'light' ? qt : s.theme === 'dark' || s.theme === 'light' ? s.theme : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          document.documentElement.dataset.theme = t;
+          document.documentElement.dataset.mode = qm === 'goo' || qm === 'iron' ? qm : s.mode === 'goo' ? 'goo' : 'iron';
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+    <link rel="preload" href="./assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#stage">Skip to the bench</a>
+
+    <div class="app">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Lodestone — reload the bench">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 4v8a6 6 0 0 0 12 0V4h-3.6v8a2.4 2.4 0 0 1-4.8 0V4Z" />
+              <path d="M6 7.8h3.6M14.4 7.8H18" />
+              <path d="M3.2 5.2 2 3.8M20.8 5.2 22 3.8" />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <span class="brand-name">lodestone</span>
+            <span class="brand-sub">tactile asmr lab</span>
+          </span>
+        </a>
+
+        <div class="mode-switch" role="tablist" aria-label="Choose a substance">
+          <span class="mode-thumb" aria-hidden="true"></span>
+          <button
+            type="button"
+            class="mode-btn is-active"
+            data-mode="iron"
+            role="tab"
+            id="tab-iron"
+            aria-selected="true"
+            aria-controls="stage"
+            tabindex="0"
+          >
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 4v8a6 6 0 0 0 12 0V4h-3.6v8a2.4 2.4 0 0 1-4.8 0V4Z" />
+              <path d="M6 7.8h3.6M14.4 7.8H18" />
+            </svg>
+            <span>Iron filings</span>
+          </button>
+          <button
+            type="button"
+            class="mode-btn"
+            data-mode="goo"
+            role="tab"
+            id="tab-goo"
+            aria-selected="false"
+            aria-controls="stage"
+            tabindex="-1"
+          >
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3.5c3.2 4 5.5 6.8 5.5 10a5.5 5.5 0 0 1-11 0c0-3.2 2.3-6 5.5-10Z" />
+              <path d="M9.4 13.6a2.6 2.6 0 0 0 2.6 2.6" />
+            </svg>
+            <span>Goo</span>
+          </button>
+        </div>
+
+        <div class="top-actions">
+          <button type="button" class="ghost-btn" id="reset-btn" title="Reset bench (R)" aria-label="Reset bench">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 10a8 8 0 1 1 2.3 7" />
+              <path d="M4 4.5V10h5.5" />
+            </svg>
+            <span>Reset</span>
+          </button>
+          <button
+            type="button"
+            class="theme-toggle"
+            id="theme-btn"
+            aria-label="Switch to dark theme"
+            aria-pressed="false"
+            title="Switch theme (T)"
+          >
+            <span class="theme-opt sun" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3.8" />
+                <path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6" />
+              </svg>
+            </span>
+            <span class="theme-opt moon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19.2 14.6A7.8 7.8 0 0 1 9.4 4.8a7.8 7.8 0 1 0 9.8 9.8Z" />
+              </svg>
+            </span>
+            <span class="theme-knob" aria-hidden="true"></span>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="panel tools-panel" aria-labelledby="tools-title">
+          <div class="panel-head">
+            <div class="kicker"><span class="kicker-num">01</span><span>Toolbox</span></div>
+            <h2 id="tools-title">Pick an instrument</h2>
+            <p class="panel-sub" id="tools-sub">Eight ways to push, comb and tempt iron filings.</p>
+          </div>
+          <div class="tool-grid" id="tool-list" role="group" aria-label="Tools"></div>
+          <div class="panel-foot">
+            <div class="range-head">
+              <label for="size-range">Brush size</label>
+              <output id="size-value" for="size-range">86 px</output>
+            </div>
+            <input class="range" id="size-range" type="range" min="16" max="150" step="1" value="86" />
+            <div class="range-ends"><span>Fine</span><span>Broad</span></div>
+          </div>
+        </aside>
+
+        <section class="stage" id="stage" role="tabpanel" aria-label="Play bench">
+          <canvas id="iron-canvas" class="stage-canvas is-active" aria-label="Iron filings play bench">
+            Your browser needs canvas support to play with the iron filings.
+          </canvas>
+          <canvas id="goo-canvas" class="stage-canvas" aria-label="Goo play bench">
+            Your browser needs canvas support to play with the goo.
+          </canvas>
+
+          <div class="stage-top">
+            <div class="stage-chip" id="active-tool-chip"></div>
+            <div class="stage-readout" id="stage-readout"></div>
+          </div>
+
+          <div class="stage-bottom">
+            <div class="stage-hint" id="stage-hint"></div>
+          </div>
+
+          <div class="brush-cursor" id="brush-cursor" aria-hidden="true"></div>
+        </section>
+
+        <aside class="panel material-panel" aria-labelledby="material-title">
+          <div class="panel-head">
+            <div class="kicker"><span class="kicker-num">02</span><span>Material</span></div>
+            <h2 id="material-title">Tune the medium</h2>
+          </div>
+          <div class="material-body" id="material-body"></div>
+        </aside>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <noscript>
+      <div class="noscript-card">
+        <strong>Lodestone needs JavaScript to pour the filings and mix the goo.</strong>
+        <span>Enable JavaScript and reload to play.</span>
+      </div>
+    </noscript>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
